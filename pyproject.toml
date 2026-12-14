@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77.0", "setuptools-scm>=8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lerobot-schunk-mechatronic-gripper"
+dynamic = ["version"]
+description = "LeRobot plugin and Python driver for SCHUNK mechatronic grippers (EGK, EGU, EZU)"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "SCHUNK SE & Co. KG" }]
+keywords = ["lerobot", "schunk", "gripper", "robotics", "physical-ai"]
+readme = "README.md"
+dependencies = [
+    "httpx>=0.27.0",
+    "netifaces>=0.11.0",
+]
+
+[project.optional-dependencies]
+lerobot = ["lerobot>=0.4.0"]
+trossen = ["lerobot>=0.4.0", "trossen-arm==1.9.3"]
+dev = [
+    "ruff>=0.4.0",
+    "pre-commit>=3.5",
+    "build>=1.0",
+]
+full = ["lerobot-schunk-mechatronic-gripper[lerobot,trossen,dev]"]
+
+[project.urls]
+Homepage = "https://github.com/SCHUNK-SE-Co-KG/lerobot_schunk_mechatronic_gripper"
+Issues = "https://github.com/SCHUNK-SE-Co-KG/lerobot_schunk_mechatronic_gripper/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lerobot_schunk_mechatronic_gripper = ["*.json"]
+
+[tool.setuptools_scm]
+version_scheme = "guess-next-dev"
+local_scheme = "no-local-version"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

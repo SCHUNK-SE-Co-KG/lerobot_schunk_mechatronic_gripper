@@ -1,0 +1,2 @@
+# The source distribution contains the package and user files only
+prune .github
